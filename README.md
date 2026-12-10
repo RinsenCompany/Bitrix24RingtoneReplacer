@@ -36,6 +36,11 @@ cargo build --release
 
 Готовый файл появится в `target/release/Bitrix24RingtoneReplacer.exe` (Windows) или `target/release/Bitrix24RingtoneReplacer` (macOS).
 
+## Политика подписи кода (Code Signing Policy)
+- Бесплатная подпись кода для open-source предоставляется [SignPath.io](https://signpath.io/), сертификат выдаётся [SignPath Foundation](https://signpath.org/).
+- **Роли проекта (Committers / Reviewers / Approvers):** `RinsenCompany`.
+- **Политика приватности:** приложение не отправляет никаких данных в сеть, не содержит телеметрии и работает исключительно локально с логом `bitrix24.log` и аудиосессиями Windows WASAPI / macOS CoreAudio. Официальные релизы собираются только из открытых исходников этого репозитория.
+
 ## Поддержать проект
 
 Если программа сделала ваши рабочие созвоны приятнее — можно угостить автора кофе:
