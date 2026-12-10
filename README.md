@@ -13,8 +13,9 @@
 ## Установка
 
 ### Windows 10/11
-1. Скачайте `Bitrix24RingtoneReplacer-windows-x64.exe` из раздела [Releases](https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases).
+1. Скачайте `Bitrix24RingtoneReplacer-windows-x64.exe` (и при желании проверьте хэш по `SHA256SUMS.txt`) из раздела [Releases](https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases).
 2. Запустите файл — в системном трее появится синий колокольчик и откроется короткое обучение.
+   > **Если Windows SmartScreen показал предупреждение «Неизвестный издатель»:** это стандартная реакция на новый open-source `.exe` без платной цифровой подписи. Нажмите **Подробнее** → **Выполнить в любом случае** (либо соберите `.exe` самостоятельно из исходников ниже).
 3. Выберите любой `.mp3` или `.wav` файл.
 
 ### macOS (MacBook Apple Silicon / Intel)
