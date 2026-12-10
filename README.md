@@ -18,6 +18,8 @@
 3. Выберите любой `.mp3` или `.wav` файл.
 
 ### macOS (MacBook Apple Silicon / Intel)
+> **Статус:** на реальных MacBook версия **пока не тестировалась** (экспериментальная поддержка — если проверите работу на macOS, будем рады обратной связи в Issues).
+
 1. Скачайте `Bitrix24RingtoneReplacer-macos-arm64.zip` (M1–M4) или `Bitrix24RingtoneReplacer-macos-x64.zip` (Intel) из раздела [Releases](https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases).
 2. Распакуйте `Bitrix24RingtoneReplacer.app` в `/Applications`.
    > При первом запуске неподписанного приложения: ПКМ → «Открыть» (или `xattr -cr /Applications/Bitrix24RingtoneReplacer.app`).
