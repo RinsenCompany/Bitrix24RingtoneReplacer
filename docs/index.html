@@ -159,7 +159,7 @@
       <span class="badge">Open Source • MIT • Rust • 4.7 МБ</span>
       <h1>Замена стандартной мелодии звонка в Битрикс24</h1>
       <p class="lead">
-        Лёгкое фоновое приложение для <strong>Windows 10/11</strong> и <strong>macOS</strong>, которое заменяет стандартный гудок входящих и исходящих вызовов в <strong>Bitrix24 Desktop</strong> на любой ваш MP3 или WAV файл с задержкой <strong>0 мс</strong>.
+        Лёгкое фоновое приложение для <strong>Windows 10/11</strong> и <strong>macOS</strong>, которое заменяет стандартный гудок входящих и исходящих вызовов в <strong>Bitrix24 Desktop</strong> на любой ваш MP3 или WAV файл (~30 мс опрос лога — успевает до начала стандартного гудка).
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases/latest/download/Bitrix24RingtoneReplacer-windows-x64.exe">
@@ -176,8 +176,8 @@
 
     <section id="features" class="grid">
       <div class="card">
-        <h3>⚡ 0 мс задержки</h3>
-        <p>Отслеживает живой лог Bitrix24 Desktop (<code>bitrix24.log</code>) — глушит стандартный звонок ещё до начала первого гудка.</p>
+        <h3>⚡ Быстрый перехват (~30 мс)</h3>
+        <p>Отслеживает живой лог Bitrix24 Desktop (<code>bitrix24.log</code>) каждые 30 мс — глушит стандартный звонок ещё до начала первого гудка.</p>
       </div>
       <div class="card">
         <h3>📞 Входящие и исходящие</h3>

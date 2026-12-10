@@ -7,12 +7,12 @@
 
 Бесплатная open-source утилита на Rust для **Windows 10/11** и **macOS**, которая позволяет **поменять стандартную мелодию звонка в десктопном Битрикс24 (Bitrix24 Desktop)** на любой свой аудиофайл (`.mp3`, `.wav`, `.ogg`, `.flac`).
 
-Работает и для **входящих** (от коллег), и для **исходящих** (коллегам) звонков с **0 мс задержкой** — стандартный рингтон Bitrix24 не успевает прозвучать, а сразу после ответа мелодия мгновенно выключается и звук собеседника возвращается.
+Работает и для **входящих** (от коллег), и для **исходящих** (коллегам) звонков с интервалом опроса **~30 мс** — стандартный рингтон Bitrix24 не успевает прозвучать, а сразу после ответа мелодия мгновенно выключается и звук собеседника возвращается.
 
 ---
 
 ## Возможности
-- **Мгновенная реакция (0 мс задержки):** отслеживает живой лог Bitrix24 Desktop (`bitrix24.log`) — звонок срабатывает ещё до начала стандартного гудка.
+- **Быстрая реакция (~30 мс):** отслеживает живой лог Bitrix24 Desktop (`bitrix24.log`) каждые 30 мс — звонок срабатывает ещё до начала стандартного гудка.
 - **Входящие и исходящие звонки:** поддержка отдельных мелодий, плавное нарастание (`Fade-in`), автостоп сразу после ответа (`WebRTC`) или отмены вызова.
 - **Авто-глушение Bitrix24 на Windows:** через нативный WASAPI (`ISimpleAudioVolume::SetMute`) глушит только процессы `Bitrix24.exe` на время гудка и мгновенно возвращает звук при ответе.
 - **Глобальная горячая клавиша:** `Ctrl + Alt + S` (Windows) / `Cmd + Alt + S` (macOS) для мгновенного сброса звука из любого окна.
@@ -70,7 +70,7 @@ cargo build --release
 ---
 
 ## English Summary
-**Bitrix24 Ringtone Replacer** is an open-source Rust tray application for Windows 10/11 (and experimental macOS) that replaces the default Bitrix24 Desktop incoming and outgoing call ringtones with any custom `.mp3`, `.wav`, `.ogg`, or `.flac` audio file with zero delay.
+**Bitrix24 Ringtone Replacer** is an open-source Rust tray application for Windows 10/11 (and experimental macOS) that replaces the default Bitrix24 Desktop incoming and outgoing call ringtones with any custom `.mp3`, `.wav`, `.ogg`, or `.flac` audio file with low-latency (~30 ms) log detection.
 
 ## Лицензия
 MIT — см. [LICENSE](LICENSE).
