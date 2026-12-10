@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bitrix24 Ringtone Replacer — как поменять мелодию звонка в Битрикс24 на свою</title>
+  <meta name="description" content="Бесплатная open-source программа на Rust для Windows 10/11 и macOS: заменяет стандартную мелодию входящих и исходящих звонков в Bitrix24 Desktop на любой MP3 или WAV без задержки." />
+  <meta name="keywords" content="битрикс24 мелодия звонка, как поменять звук звонка в битрикс24, bitrix24 ringtone, заменить рингтон bitrix24 desktop, свой звонок битрикс24" />
+  <link rel="canonical" href="https://rinsencompany.github.io/Bitrix24RingtoneReplacer/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bitrix24 Ringtone Replacer — свой рингтон для звонков в Битрикс24" />
+  <meta property="og:description" content="Мгновенная замена стандартного гудка входящих и исходящих звонков в Bitrix24 Desktop на любой MP3/WAV файл. Открытый код (MIT), 4.7 МБ, без телеметрии." />
+  <meta property="og:url" content="https://rinsencompany.github.io/Bitrix24RingtoneReplacer/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bitrix24 Ringtone Replacer",
+    "operatingSystem": "Windows 10, Windows 11, macOS",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "2.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+    "downloadUrl": "https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases/latest/download/Bitrix24RingtoneReplacer-windows-x64.exe",
+    "codeRepository": "https://github.com/RinsenCompany/Bitrix24RingtoneReplacer",
+    "description": "Фоновая утилита для замены стандартной мелодии входящих и исходящих звонков в десктопном клиенте Bitrix24 на пользовательский MP3/WAV файл."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Как поменять мелодию звонка в Битрикс24 на Windows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Скачайте Bitrix24RingtoneReplacer-windows-x64.exe, запустите файл и выберите любой .mp3 или .wav в меню синего колокольчика в трее."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Слышно ли собеседника сразу после ответа?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да. Как только в Bitrix24 запускается голосовой поток WebRTC, программа мгновенно останавливает рингтон и возвращает звук Bitrix24.exe."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли поставить разные мелодии на входящие и исходящие?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да, в настройках можно указать отдельную мелодию для исходящих вызовов и настроить плавное нарастание громкости (Fade-in)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --accent: #38bdf8;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --body: #cbd5e1;
+      --warn-bg: #451a03;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #0c4a6e 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 42px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+    .bell {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #0ea5e9; display: grid; place-items: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--body); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 28px 0 36px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; margin: 0 0 16px; }
+    .lead { font-size: 18px; color: var(--body); max-width: 720px; margin: 0 0 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 600;
+      text-decoration: none; font-size: 15px; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 36px 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--text); }
+    .card p { margin: 0; font-size: 14px; color: var(--body); }
+    h2 { font-size: 24px; margin: 40px 0 14px; }
+    .note {
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #fde68a; margin: 14px 0;
+    }
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 10px 0 0; color: var(--body); font-size: 14px; }
+    code { background: #0b1220; padding: 2px 6px; border-radius: 5px; font-size: 13px; color: var(--accent); }
+    footer {
+      margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 14px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="bell" aria-hidden="true">🔔</div>
+        <span>Bitrix24 Ringtone Replacer</span>
+      </div>
+      <nav>
+        <a href="#features">Возможности</a>
+        <a href="#install">Установка</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer">GitHub</a>
+        <a href="https://t.tb.ru/pm_short/6Zt1NekmJMA">☕ На кофе</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">Open Source • MIT • Rust • 4.7 МБ</span>
+      <h1>Замена стандартной мелодии звонка в Битрикс24</h1>
+      <p class="lead">
+        Лёгкое фоновое приложение для <strong>Windows 10/11</strong> и <strong>macOS</strong>, которое заменяет стандартный гудок входящих и исходящих вызовов в <strong>Bitrix24 Desktop</strong> на любой ваш MP3 или WAV файл с задержкой <strong>0 мс</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases/latest/download/Bitrix24RingtoneReplacer-windows-x64.exe">
+          ⬇ Скачать для Windows (x64)
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases">
+          Все релизы и SHA-256
+        </a>
+        <a class="btn btn-ghost" href="https://t.tb.ru/pm_short/6Zt1NekmJMA">
+          ☕ На кофе
+        </a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>⚡ 0 мс задержки</h3>
+        <p>Отслеживает живой лог Bitrix24 Desktop (<code>bitrix24.log</code>) — глушит стандартный звонок ещё до начала первого гудка.</p>
+      </div>
+      <div class="card">
+        <h3>📞 Входящие и исходящие</h3>
+        <p>Можно поставить разные мелодии на входящий и исходящий вызов, настроить плавный Fade-in и громкость.</p>
+      </div>
+      <div class="card">
+        <h3>🎙 Мгновенный возврат голоса</h3>
+        <p>Как только появляется поток <code>WebRTC</code> после нажатия «Ответить», рингтон выключается и звук собеседника слышен сразу.</p>
+      </div>
+      <div class="card">
+        <h3>🔇 Точное глушение WASAPI</h3>
+        <p>На Windows глушит только процессы <code>Bitrix24.exe</code>, не затрагивая остальные программы и музыку.</p>
+      </div>
+      <div class="card">
+        <h3>⌨ Хоткей сброса Ctrl+Alt+S</h3>
+        <p>Экстренная остановка мелодии из любого окна, а также быстрый переключатель Пауза / Активен в трее.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 100% локально</h3>
+        <p>Без телеметрии и сетевых запросов. В отладочном логе логины и корпоративные порталы автоматически маскируются.</p>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Установка и первый запуск</h2>
+      <p><strong>Windows 10/11:</strong> скачайте <code>Bitrix24RingtoneReplacer-windows-x64.exe</code>, запустите и выберите любую мелодию (<code>.mp3</code>, <code>.wav</code>, <code>.ogg</code>, <code>.flac</code>) через синий колокольчик в трее.</p>
+      <div class="note">
+        <strong>Если Windows SmartScreen показал окно «Неизвестный издатель»:</strong> это обычная реакция на новый open-source <code>.exe</code> без платного сертификата. Нажмите <strong>Подробнее</strong> → <strong>Выполнить в любом случае</strong> (или проверьте исходники и соберите проект через <code>cargo build --release</code>).
+      </div>
+      <p><strong>macOS (Apple Silicon / Intel):</strong> поддержка macOS реализована в исходном коде и сборке, но на реальных MacBook пока не тестировалась — подробности в <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer#readme" style="color:var(--accent)">README на GitHub</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Частые вопросы</h2>
+      <details>
+        <summary>Нужны ли права администратора или установка?</summary>
+        <p>Нет. Программа состоит из одного портативного файла весом около 4.7 МБ и сохраняет настройки в <code>config.json</code>.</p>
+      </details>
+      <details>
+        <summary>Не пропадёт ли звук разговора после ответа?</summary>
+        <p>Нет. Программа автоматически снимает mute со всех сессий <code>Bitrix24.exe</code> при ответе, отмене вызова, по таймауту или при выходе.</p>
+      </details>
+      <details>
+        <summary>Как поддержать разработку?</summary>
+        <p>Поставьте звёздочку ⭐ на <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer" style="color:var(--accent)">GitHub</a> или угостите автора кофе: <a href="https://t.tb.ru/pm_short/6Zt1NekmJMA" style="color:var(--accent)">☕ На кофе</a>.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>© 2026 RinsenCompany • Лицензия MIT</span>
+      <span><a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer">Исходный код на GitHub</a></span>
+    </footer>
+  </div>
+</body>
+</html>

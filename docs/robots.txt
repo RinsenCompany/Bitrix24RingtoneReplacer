@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rinsencompany.github.io/Bitrix24RingtoneReplacer/sitemap.xml
