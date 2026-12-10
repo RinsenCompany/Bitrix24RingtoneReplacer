@@ -1,0 +1,8 @@
+# Настройте кнопку "Sponsor" в репозитории GitHub.
+# Замените ссылку ниже на свою (Boosty, CloudTips, DonationAlerts, YooMoney, Buy Me a Coffee и т.д.)
+custom: ['https://t.tb.ru/pm_short/6Zt1NekmJMA']
+
+# Примеры других платформ:
+# boosty: username
+# github: username
+# buy_me_a_coffee: username

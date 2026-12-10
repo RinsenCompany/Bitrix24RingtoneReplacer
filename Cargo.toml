@@ -1,0 +1,50 @@
+[package]
+name = "bitrix24-ringtone-replacer"
+version = "2.0.0"
+edition = "2021"
+description = "Background tray app for Windows & macOS that replaces Bitrix24 Desktop call ringtones"
+license = "MIT"
+
+[[bin]]
+name = "Bitrix24RingtoneReplacer"
+path = "src/main.rs"
+
+[dependencies]
+chrono = "0.4"
+directories = "6"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+global-hotkey = "0.6"
+log = "0.4"
+open = "5"
+rfd = "0.15"
+rodio = "0.20"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = { version = "0.33", default-features = false, features = ["system"] }
+tao = "0.31"
+tray-icon = "0.19"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"
