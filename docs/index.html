@@ -149,9 +149,9 @@
       <nav>
         <a href="#features">Возможности</a>
         <a href="#install">Установка</a>
+        <a href="#macos">macOS</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer">GitHub</a>
-        <a href="https://t.tb.ru/pm_short/6Zt1NekmJMA">☕ На кофе</a>
       </nav>
     </header>
 
@@ -165,11 +165,11 @@
         <a class="btn btn-primary" href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases/latest/download/Bitrix24RingtoneReplacer-windows-x64.exe">
           ⬇ Скачать для Windows (x64)
         </a>
+        <a class="btn btn-ghost" href="#macos">
+          🍎 Версия для macOS (MacBook)
+        </a>
         <a class="btn btn-ghost" href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases">
           Все релизы и SHA-256
-        </a>
-        <a class="btn btn-ghost" href="https://t.tb.ru/pm_short/6Zt1NekmJMA">
-          ☕ На кофе
         </a>
       </div>
     </section>
@@ -207,7 +207,13 @@
       <div class="note">
         <strong>Если Windows SmartScreen показал окно «Неизвестный издатель»:</strong> это обычная реакция на новый open-source <code>.exe</code> без платного сертификата. Нажмите <strong>Подробнее</strong> → <strong>Выполнить в любом случае</strong> (или проверьте исходники и соберите проект через <code>cargo build --release</code>).
       </div>
-      <p><strong>macOS (Apple Silicon / Intel):</strong> поддержка macOS реализована в исходном коде и сборке, но на реальных MacBook пока не тестировалась — подробности в <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer#readme" style="color:var(--accent)">README на GitHub</a>.</p>
+
+      <h3 id="macos" style="margin-top:26px;">macOS (MacBook Apple Silicon / Intel)</h3>
+      <div class="note">
+        <strong>Статус для macOS:</strong> поддержка macOS написана в исходном коде, но на реальных MacBook <strong>пока не тестировалась</strong>. Готовая сборка <code>.app</code> появится на странице <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases" style="color:#fde68a">Releases</a> после активации GitHub Actions, а прямо сейчас её можно собрать локально на MacBook за 1 минуту:
+      </div>
+      <p><code>git clone https://github.com/RinsenCompany/Bitrix24RingtoneReplacer.git && cd Bitrix24RingtoneReplacer && cargo build --release</code></p>
+      <p style="font-size:14px;color:var(--muted);"><em>Примечание:</em> версия предназначена для настольных систем <strong>Windows</strong> и <strong>macOS</strong> (MacBook). Мобильная <strong>iOS</strong> (iPhone / iPad) не поддерживается из-за ограничений песочницы Apple.</p>
     </section>
 
     <section id="faq">
@@ -221,14 +227,18 @@
         <p>Нет. Программа автоматически снимает mute со всех сессий <code>Bitrix24.exe</code> при ответе, отмене вызова, по таймауту или при выходе.</p>
       </details>
       <details>
-        <summary>Как поддержать разработку?</summary>
-        <p>Поставьте звёздочку ⭐ на <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer" style="color:var(--accent)">GitHub</a> или угостите автора кофе: <a href="https://t.tb.ru/pm_short/6Zt1NekmJMA" style="color:var(--accent)">☕ На кофе</a>.</p>
+        <summary>Где задать вопросы или сообщить об ошибке?</summary>
+        <p>Создайте обращение в разделе <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/issues" style="color:var(--accent)">Issues на GitHub</a> — особенно если протестируете сборку на MacBook.</p>
       </details>
     </section>
 
     <footer>
       <span>© 2026 RinsenCompany • Лицензия MIT</span>
-      <span><a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer">Исходный код на GitHub</a></span>
+      <span>
+        <a href="https://github.com/RinsenCompany/Bitrix24RingtoneReplacer">GitHub</a>
+        &nbsp;•&nbsp;
+        <a href="https://t.tb.ru/pm_short/6Zt1NekmJMA" style="color:var(--muted)">Поддержать проект</a>
+      </span>
     </footer>
   </div>
 </body>
