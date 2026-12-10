@@ -1,0 +1,43 @@
+# Bitrix24 Ringtone Replacer (Rust)
+
+Лёгкое фоновое приложение для **Windows 10/11** и **macOS (Apple Silicon & Intel)**, которое заменяет стандартную мелодию входящих и исходящих звонков в десктопном клиенте **Bitrix24** на ваш аудиофайл (`.mp3`, `.wav`, `.ogg`, `.flac`).
+
+## Возможности
+- **Мгновенная реакция (0 мс задержки):** отслеживает живой лог Bitrix24 Desktop (`bitrix24.log`) — звонок срабатывает ещё до начала стандартного гудка.
+- **Входящие и исходящие звонки:** поддержка отдельных мелодий, плавное нарастание (Fade-in), автостоп сразу после ответа (`WebRTC`) или отмены вызова.
+- **Авто-глушение Bitrix24 на Windows:** через нативный WASAPI (`ISimpleAudioVolume::SetMute`) глушит только процессы `Bitrix24.exe` на время гудка и мгновенно возвращает звук при ответе.
+- **Глобальная горячая клавиша:** `Ctrl + Alt + S` (Windows) / `Cmd + Alt + S` (macOS) для мгновенного сброса звука из любого окна.
+- **Малый вес и изоляция GUI:** один нативный бинарник на Rust без Python/Tkinter; окна настроек и обучения открываются отдельным процессом и не влияют на стабильность фонового демона.
+- **Приватность:** при включённом режиме отладки логины (`login=...`) и адреса корпоративных порталов (`*.bitrix24.*`) автоматически маскируются.
+
+## Установка
+
+### Windows 10/11
+1. Скачайте `Bitrix24RingtoneReplacer-windows-x64.exe` из раздела [Releases](https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases).
+2. Запустите файл — в системном трее появится синий колокольчик и откроется короткое обучение.
+3. Выберите любой `.mp3` или `.wav` файл.
+
+### macOS (MacBook Apple Silicon / Intel)
+1. Скачайте `Bitrix24RingtoneReplacer-macos-arm64.zip` (M1–M4) или `Bitrix24RingtoneReplacer-macos-x64.zip` (Intel) из раздела [Releases](https://github.com/RinsenCompany/Bitrix24RingtoneReplacer/releases).
+2. Распакуйте `Bitrix24RingtoneReplacer.app` в `/Applications`.
+   > При первом запуске неподписанного приложения: ПКМ → «Открыть» (или `xattr -cr /Applications/Bitrix24RingtoneReplacer.app`).
+3. **Важно для macOS:** в отличие от Windows, macOS CoreAudio не позволяет сторонним программам программно приглушить звук отдельного приложения без виртуального аудиодрайвера. Отключите стандартный звук вызова в настройках Bitrix24 Desktop, чтобы звучала только ваша мелодия.
+
+## Сборка из исходников
+
+```bash
+# Требуется Rust 1.80+ (rustup.rs)
+cargo test
+cargo build --release
+```
+
+Готовый файл появится в `target/release/Bitrix24RingtoneReplacer.exe` (Windows) или `target/release/Bitrix24RingtoneReplacer` (macOS).
+
+## Поддержать проект
+
+Если программа сделала ваши рабочие созвоны приятнее — можно угостить автора кофе:
+
+☕ **[На кофе](https://t.tb.ru/pm_short/6Zt1NekmJMA)**
+
+## Лицензия
+MIT — см. [LICENSE](LICENSE).
